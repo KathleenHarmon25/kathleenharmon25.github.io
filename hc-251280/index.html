@@ -2,15 +2,15 @@
 <html><head><meta charset="utf-8"><title>hc-251280</title></head>
 <body>
 <pre id="s">INIT</pre>
-<div id="c"></div>
 <script>
 var out=['JS_RUN']; function log(s){ out.push(s); document.getElementById('s').innerText = out.join(' | '); }
 window.onerror=function(m,src,l){ log('ONERROR '+m+' '+src+' '+l); };
 log('STARTED');
-fetch('https://js.hcaptcha.com/1/api.js').then(function(r){ log('FETCH_HC '+r.status+' len='+(r.headers.get('content-length')||'?')); }).catch(function(e){ log('FETCH_HC_ERR '+e); });
-fetch('https://example.com/').then(function(r){ log('FETCH_EX '+r.status); }).catch(function(e){ log('FETCH_EX_ERR '+e); });
-function onloadcb(){ log('API_LOADED'); }
-setTimeout(function(){ log('HB_t2000'); }, 2000);
 </script>
-<script src="https://js.hcaptcha.com/1/api.js?render=explicit&onload=onloadcb" async defer onerror="log('SCRIPT_ONERROR')"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" onload="log('JQ_OK')" onerror="log('JQ_ERR')"></script>
+<script src="https://js.hcaptcha.com/1/api.js" onload="log('HCJS_OK')" onerror="log('HCJS_ERR')"></script>
+<img src="https://example.com/favicon.ico" onload="log('IMG_EX_OK')" onerror="log('IMG_EX_ERR')">
+<img src="https://www.google.com/favicon.ico" onload="log('IMG_GOOG_OK')" onerror="log('IMG_GOOG_ERR')">
+<img src="https://www.hcaptcha.com/favicon.ico" onload="log('IMG_HC_OK')" onerror="log('IMG_HC_ERR')">
+<script>setTimeout(function(){ log('HB_t2000'); }, 2000);</script>
 </body></html>
