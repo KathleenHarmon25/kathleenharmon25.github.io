@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>hc-251280</title></head>
+<body>
+<pre id="s">INIT</pre>
+<div id="c"></div>
+<script>
+var out=[]; function log(s){ out.push(s); document.getElementById('s').innerText = out.join(' | '); }
+window.onerror=function(m,src,l){ log('ONERROR '+m+' '+src+' '+l); };
+function onloadcb(){
+  log('API_LOADED');
+  try{
+    var wid = hcaptcha.render('c', {sitekey:'822c1567-a130-48d5-93a9-cfa8250ce73a',
+       callback: function(tok){ log('TOKEN:'+tok); window.__tok=tok; },
+       'error-callback': function(e){ log('ERRCB '+e); },
+       'expired-callback': function(){ log('EXPIRED'); }});
+    log('RENDER wid='+wid);
+    setTimeout(function(){
+      try{
+        var p = hcaptcha.execute(wid);
+        if(p && p.then){ p.then(function(tok){ log('TOKEN:'+tok); }).catch(function(e){ log('EXECERR '+e); }); }
+        else log('EXEC_NOPROMISE');
+      }catch(e){ log('EXECTHROW '+e); }
+    }, 1500);
+  }catch(e){ log('RENDERERR '+e); }
+}
+</script>
+<script src="https://js.hcaptcha.com/1/api.js?render=explicit&onload=onloadcb" async defer></script>
+</body></html>
