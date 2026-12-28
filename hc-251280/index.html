@@ -4,8 +4,9 @@
 <pre id="s">INIT</pre>
 <div id="c"></div>
 <script>
-var out=[]; function log(s){ out.push(s); document.getElementById('s').innerText = out.join(' | '); }
+var out=['JS_RUN']; function log(s){ out.push(s); document.getElementById('s').innerText = out.join(' | '); }
 window.onerror=function(m,src,l){ log('ONERROR '+m+' '+src+' '+l); };
+log('STARTED');
 function onloadcb(){
   log('API_LOADED');
   try{
@@ -23,6 +24,7 @@ function onloadcb(){
     }, 1500);
   }catch(e){ log('RENDERERR '+e); }
 }
+setTimeout(function(){ log('HB_t2000'); }, 2000);
 </script>
-<script src="https://js.hcaptcha.com/1/api.js?render=explicit&onload=onloadcb" async defer></script>
+<script src="https://js.hcaptcha.com/1/api.js?render=explicit&onload=onloadcb" async defer onerror="log('SCRIPT_ONERROR')"></script>
 </body></html>
