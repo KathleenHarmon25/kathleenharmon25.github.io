@@ -7,23 +7,9 @@
 var out=['JS_RUN']; function log(s){ out.push(s); document.getElementById('s').innerText = out.join(' | '); }
 window.onerror=function(m,src,l){ log('ONERROR '+m+' '+src+' '+l); };
 log('STARTED');
-function onloadcb(){
-  log('API_LOADED');
-  try{
-    var wid = hcaptcha.render('c', {sitekey:'822c1567-a130-48d5-93a9-cfa8250ce73a',
-       callback: function(tok){ log('TOKEN:'+tok); window.__tok=tok; },
-       'error-callback': function(e){ log('ERRCB '+e); },
-       'expired-callback': function(){ log('EXPIRED'); }});
-    log('RENDER wid='+wid);
-    setTimeout(function(){
-      try{
-        var p = hcaptcha.execute(wid);
-        if(p && p.then){ p.then(function(tok){ log('TOKEN:'+tok); }).catch(function(e){ log('EXECERR '+e); }); }
-        else log('EXEC_NOPROMISE');
-      }catch(e){ log('EXECTHROW '+e); }
-    }, 1500);
-  }catch(e){ log('RENDERERR '+e); }
-}
+fetch('https://js.hcaptcha.com/1/api.js').then(function(r){ log('FETCH_HC '+r.status+' len='+(r.headers.get('content-length')||'?')); }).catch(function(e){ log('FETCH_HC_ERR '+e); });
+fetch('https://example.com/').then(function(r){ log('FETCH_EX '+r.status); }).catch(function(e){ log('FETCH_EX_ERR '+e); });
+function onloadcb(){ log('API_LOADED'); }
 setTimeout(function(){ log('HB_t2000'); }, 2000);
 </script>
 <script src="https://js.hcaptcha.com/1/api.js?render=explicit&onload=onloadcb" async defer onerror="log('SCRIPT_ONERROR')"></script>
